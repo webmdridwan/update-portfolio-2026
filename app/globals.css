@@ -81,7 +81,7 @@
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
+  --muted: oklch(83.902% 0.0001 271.152);
   --border: oklch(1 0 0 / 10%);
   --card: oklch(0.205 0 0);
   --hover: #27272a;
@@ -219,5 +219,30 @@ body {
 
   html {
     @apply font-sans;
+  }
+}
+
+
+/* Smooth Light & Dark Theme Transition */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  header,
+  nav,
+  main,
+  section,
+  footer,
+  div,
+  button,
+  a,
+  h1,
+  h2,
+  h3,
+  p,
+  span,
+  pre {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
   }
 }

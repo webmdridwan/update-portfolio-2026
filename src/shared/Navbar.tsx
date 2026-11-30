@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FiSun, FiDownload, FiMenu, FiX } from "react-icons/fi";
+import ThemeToggle from "../components/ThemeToggle";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -47,13 +48,11 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
 
           {/* Theme Button */}
-          <button
-            type="button"
-            aria-label="Change theme"
-            className="flex size-9 cursor-pointer items-center justify-center rounded-md border border-border bg-background shadow-xs transition-all duration-200 hover:bg-hover active:scale-95"
-          >
-            <FiSun size={17} />
-          </button>
+          <div>
+            <ThemeToggle />
+          </div>
+
+
 
           {/* Download CV */}
           <a

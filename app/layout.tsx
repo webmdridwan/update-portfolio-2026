@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/src/shared/Navbar";
 import Footer from "@/src/shared/Footer";
 import { cn } from "@/lib/utils";
+import Theme from "@/src/components/Theme";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "h-full",
         "antialiased",
@@ -30,9 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="flex flex-col">
-        <Navbar />
-        {children}
-        <Footer />
+        <Theme>
+          <Navbar />
+          {children}
+          <Footer />
+        </Theme>
       </body>
     </html>
   );

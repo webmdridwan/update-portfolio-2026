@@ -216,6 +216,7 @@ const Projects = () => {
           className="mt-8 flex justify-center sm:mt-10 lg:mt-12"
         >
           <Link
+        scroll={true}
             href="/all-projects"
             className="group inline-flex min-h-11 w-full items-center justify-center gap-3  border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-[background-color,color,border-color,translate,scale] duration-300 ease-out hover:border-primary hover:bg-primary hover:text-primary-foreground motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.97] sm:w-auto"
           >

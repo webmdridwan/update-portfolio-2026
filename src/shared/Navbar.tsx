@@ -2,24 +2,29 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { FiSun, FiDownload, FiMenu, FiX } from "react-icons/fi";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { FiDownload, FiMenu, FiX } from "react-icons/fi";
 import ThemeToggle from "../components/ThemeToggle";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
-  { name: "Services", href: "#services" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/#home" },
+  { name: "About", href: "/#about" },
+  { name: "Experience", href: "/#experience" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Skills", href: "/#skills" },
+  { name: "Services", href: "/#services" },
+  { name: "Contact", href: "/#contact" },
 ];
+
+
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 text-foreground backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 text-foreground backdrop-blur-sm">
+
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
 
         {/* Logo */}
@@ -37,7 +42,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:bg-hover hover:text-foreground"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
             >
               {link.name}
             </Link>
@@ -48,64 +53,140 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
 
           {/* Theme Button */}
-          <div>
-            <ThemeToggle />
-          </div>
-
-
+          <ThemeToggle />
 
           {/* Download CV */}
           <a
             href="/resume.pdf"
             download
-            className="hidden h-9 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium shadow-xs transition-all duration-200 hover:bg-hover active:scale-95 sm:flex"
+            className="hidden h-9 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium shadow-xs transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 sm:flex"
           >
             <FiDownload size={15} />
             Download CV
           </a>
 
-          {/* Mobile Menu Button */}
+          {/* Animated Mobile Menu Button */}
           <button
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            onClick={() => setIsOpen((previous) => !previous)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="flex size-9 cursor-pointer items-center justify-center rounded-md border border-border transition-all duration-200 hover:bg-hover active:scale-95 xl:hidden"
+            aria-controls={isOpen ? "mobile-navigation" : undefined}
+            className="flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-border transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 xl:hidden"
           >
-            {isOpen ? <FiX size={19} /> : <FiMenu size={19} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isOpen ? "close" : "menu"}
+                initial={{
+                  opacity: 0,
+                  rotate: reduceMotion ? 0 : -90,
+                }}
+                animate={{
+                  opacity: 1,
+                  rotate: 0,
+                }}
+                exit={{
+                  opacity: 0,
+                  rotate: reduceMotion ? 0 : 90,
+                }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.15,
+                }}
+                className="flex items-center justify-center"
+              >
+                {isOpen ? (
+                  <FiX size={19} />
+                ) : (
+                  <FiMenu size={19} />
+                )}
+              </motion.span>
+            </AnimatePresence>
           </button>
 
         </div>
       </nav>
 
-      {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="border-t border-border bg-background px-4 py-4 xl:hidden">
-          <div className="flex flex-col gap-1">
+      {/* Animated Mobile Navigation */}
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            id="mobile-navigation"
+            initial={{
+              height: 0,
+              opacity: 0,
+            }}
+            animate={{
+              height: "auto",
+              opacity: 1,
+            }}
+            exit={{
+              height: 0,
+              opacity: 0,
+            }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="overflow-hidden bg-background xl:hidden"
+          >
+            <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border px-4 py-4">
 
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="rounded-md px-4 py-3 text-sm font-medium text-muted transition-colors duration-200 hover:bg-hover hover:text-foreground"
-              >
-                {link.name}
-              </Link>
-            ))}
+              <div className="flex flex-col gap-1">
 
-            <a
-              href="/resume.pdf"
-              download
-              className="mt-3 flex items-center justify-center gap-2 rounded-md border border-border bg-background py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover sm:hidden"
-            >
-              <FiDownload size={16} />
-              Download CV
-            </a>
+                {/* Navigation Links */}
+                {navLinks.map((link, index) => (
+                  <motion.div
+                    key={link.name}
+                    initial={{
+                      opacity: 0,
+                      x: reduceMotion ? 0 : -10,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      x: 0,
+                    }}
+                    transition={{
+                      duration: reduceMotion ? 0 : 0.25,
+                      delay: reduceMotion ? 0 : index * 0.035,
+                      ease: "easeOut",
+                    }}
+                  >
+                    <Link
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="block rounded-md px-4 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
+                    >
+                      {link.name}
+                    </Link>
+                  </motion.div>
+                ))}
 
-          </div>
-        </div>
-      )}
+                {/* Mobile Download CV */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.25,
+                    delay: reduceMotion ? 0 : 0.2,
+                  }}
+                  className="mt-3 sm:hidden"
+                >
+                  <a
+                    href="/resume.pdf"
+                    download
+                    className="flex items-center justify-center gap-2 rounded-md border border-border bg-background py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
+                  >
+                    <FiDownload size={16} />
+                    Download CV
+                  </a>
+                </motion.div>
+
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </header>
   );
 }

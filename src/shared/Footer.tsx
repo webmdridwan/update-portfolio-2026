@@ -34,7 +34,6 @@ const quickLinks = [
 export default function Footer() {
   return (
     <footer className="relative isolate mt-auto overflow-hidden border-t border-border bg-card/50 text-foreground">
-
       {/* Animated Grid Background */}
       <div
         aria-hidden="true"
@@ -43,10 +42,8 @@ export default function Footer() {
 
       {/* Footer Container */}
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-8 md:px-10 lg:py-10">
-
         {/* Footer Content */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-
           {/* Personal Information */}
           <div className="space-y-3">
             <Link
@@ -62,27 +59,20 @@ export default function Footer() {
             </p>
 
             <p className="max-w-xs text-sm leading-6 text-muted-foreground">
-              Building modern, reliable and user-friendly
-              web applications.
+              Building modern, reliable and user-friendly web applications.
             </p>
           </div>
 
           {/* Social Links */}
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold">
-              Connect with me
-            </h3>
+            <h3 className="text-sm font-semibold">Connect with me</h3>
 
             <div className="flex flex-wrap items-center gap-2">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
-                  target={
-                    social.name === "Email"
-                      ? undefined
-                      : "_blank"
-                  }
+                  target={social.name === "Email" ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   aria-label={social.name}
                   className="group flex size-10 items-center justify-center rounded-lg border border-border bg-background/70 text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary motion-safe:hover:-translate-y-1"
@@ -102,9 +92,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold">
-              Quick Links
-            </h3>
+            <h3 className="text-sm font-semibold">Quick Links</h3>
 
             <div className="flex flex-wrap gap-x-5 gap-y-3">
               {quickLinks.map((link) => (
@@ -128,34 +116,15 @@ export default function Footer() {
                 size={15}
                 className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5"
               />
-
               Download CV
             </a>
           </div>
-
         </div>
 
-        {/* Footer Bottom */}
-        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-
-          <p>
-            © 2026 Web-mdridwan. All rights reserved.
-          </p>
-
-          {/* Back to Top */}
-          <Link
-            href="/#home"
-            className="group inline-flex w-fit items-center gap-2 transition-colors duration-300 hover:text-primary"
-          >
-            Back to top
-
-            <FiArrowUp
-              size={15}
-              className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
-            />
-          </Link>
-
+        <div className=" mt-4 pb-5 flex items-center justify-center gap-4 border-t border-border pt-5 text-xs text-muted-foreground">
+          <p>© 2026 Web-mdridwan. All rights reserved.</p>
         </div>
+
       </div>
     </footer>
   );

@@ -25,27 +25,27 @@ const About = () => {
   ];
 
   const principles = [
-    {
-      icon: FiCode,
-      title: "Clean Code",
-      description: "Readable, reusable and maintainable code.",
-    },
-    {
-      icon: FiLayers,
-      title: "Scalable Architecture",
-      description: "Structured applications built for future growth.",
-    },
-    {
-      icon: FiShield,
-      title: "Security First",
-      description: "Secure authentication and development practices.",
-    },
-    {
-      icon: FiZap,
-      title: "Performance",
-      description: "Fast, responsive and efficient user experiences.",
-    },
-  ];
+  {
+    icon: FiCode,
+    title: "Clean Code",
+    description: "Readable, reusable, and maintainable code.",
+  },
+  {
+    icon: FiLayers,
+    title: "Scalable Architecture",
+    description: "Scalable systems built for further growth.",
+  },
+  {
+    icon: FiShield,
+    title: "Security First",
+    description: "Secure authentication and safe development",
+  },
+  {
+    icon: FiZap,
+    title: "Performance",
+    description: "Fast, responsive and efficient interfaces.",
+  },
+];
 
   return (
     <section

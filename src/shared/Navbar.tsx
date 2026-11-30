@@ -16,17 +16,13 @@ const navLinks = [
   { name: "Contact", href: "/#contact" },
 ];
 
-
-
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 text-foreground backdrop-blur-sm">
-
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-
         {/* Logo */}
         <Link
           href="/"
@@ -51,7 +47,6 @@ export default function Navbar() {
 
         {/* Right Side */}
         <div className="flex shrink-0 items-center gap-2">
-
           {/* Theme Button */}
           <ThemeToggle />
 
@@ -74,8 +69,6 @@ export default function Navbar() {
             aria-controls={isOpen ? "mobile-navigation" : undefined}
             className="flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-border transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 xl:hidden"
           >
-
-            
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={isOpen ? "close" : "menu"}
@@ -96,49 +89,38 @@ export default function Navbar() {
                 }}
                 className="flex items-center justify-center"
               >
-                {isOpen ? (
-                  <FiX size={19} />
-                ) : (
-                  <FiMenu size={19} />
-                )}
+                {isOpen ? <FiX size={19} /> : <FiMenu size={19} />}
               </motion.span>
             </AnimatePresence>
-
-
-
           </button>
-
         </div>
       </nav>
 
       {/* Animated Mobile Navigation */}
       <AnimatePresence initial={false}>
         {isOpen && (
-
           <motion.div
-      id="mobile-navigation"
-      initial={{
-        height: 0,
-        opacity: 0,
-      }}
-      animate={{
-        height: "auto",
-        opacity: 1,
-      }}
-      exit={{
-        height: 0,
-        opacity: 0,
-      }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.35,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-background shadow-sm xl:hidden"
+            id="mobile-navigation"
+            initial={{
+              height: 0,
+              opacity: 0,
+            }}
+            animate={{
+              height: "auto",
+              opacity: 1,
+            }}
+            exit={{
+              height: 0,
+              opacity: 0,
+            }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-background shadow-sm xl:hidden"
           >
             <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border px-4 py-4">
-
               <div className="flex flex-col gap-1">
-
                 {/* Navigation Links */}
                 {navLinks.map((link, index) => (
                   <motion.div
@@ -186,13 +168,11 @@ export default function Navbar() {
                     Download CV
                   </a>
                 </motion.div>
-
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </header>
   );
 }

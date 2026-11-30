@@ -7,7 +7,7 @@ import { FiDownload, FiMenu, FiX } from "react-icons/fi";
 import ThemeToggle from "../components/ThemeToggle";
 
 const navLinks = [
-  { name: "Home", href: "/#home" },
+  { name: "Home", href: "/" },
   { name: "About", href: "/#about" },
   { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
@@ -19,6 +19,19 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+
+
+  const handleNavigation = (href: string) => {
+  setIsOpen(false);
+
+  if (href === "/" && window.location.pathname === "/") {
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "instant" : "smooth",
+    });
+  }
+};
+
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 text-foreground backdrop-blur-sm">
@@ -38,6 +51,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
+              onClick={() => handleNavigation(link.href)}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
             >
               {link.name}
@@ -67,6 +81,7 @@ export default function Navbar() {
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             aria-controls={isOpen ? "mobile-navigation" : undefined}
+            
             className="flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-border transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 xl:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -76,17 +91,21 @@ export default function Navbar() {
                   opacity: 0,
                   rotate: reduceMotion ? 0 : -90,
                 }}
+
                 animate={{
                   opacity: 1,
                   rotate: 0,
                 }}
+
                 exit={{
                   opacity: 0,
                   rotate: reduceMotion ? 0 : 90,
                 }}
+
                 transition={{
                   duration: reduceMotion ? 0 : 0.15,
                 }}
+
                 className="flex items-center justify-center"
               >
                 {isOpen ? <FiX size={19} /> : <FiMenu size={19} />}
@@ -141,7 +160,8 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      onClick={() => setIsOpen(false)}
+                     
+                      onClick={() => handleNavigation(link.href)}
                       className="block rounded-md px-4 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
                     >
                       {link.name}

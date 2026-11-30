@@ -1,0 +1,106 @@
+/* ==================================================
+   01. LIGHT MODE - CUSTOM COLORS
+================================================== */
+
+:root {
+  --background: #ffffff;           /* Website background */
+  --foreground: #0a0a0a;           /* Main text & heading */
+
+  --primary: #0aa017;              /* Brand & primary button */
+  --primary-foreground: #fafafa;   /* Primary button text */
+
+  --secondary: #ffffff;            /* Secondary background */
+  --secondary-foreground: #171717; /* Secondary text */
+
+  --muted: #232021;                /* Muted background */
+  --muted-foreground: #737373;     /* Description & subtitle */
+
+  --border: #e5e5e5;               /* Border color */
+  --card: #ffffff;                 /* Card background */
+  --hover: #f4f4f5;                /* Hover background */
+}
+
+
+/* ==================================================
+   02. DARK MODE - CUSTOM COLORS
+================================================== */
+
+.dark {
+  --background: #0a0a0a;           /* Website background */
+  --foreground: #e7e3e3;           /* Main text & heading */
+
+  --primary: #0aa017;              /* Brand & primary button */
+  --primary-foreground: #eeebeb;   /* Primary button text */
+
+  --secondary: #262626;            /* Secondary background */
+  --secondary-foreground: #fafafa; /* Secondary text */
+
+  --muted: #cacaca;                /* Muted background */
+  --muted-foreground: #a3a3a3;     /* Description & subtitle */
+
+  --border: #ffffff1a;             /* Border color (10% opacity) */
+  --card: #171717;                 /* Card background */
+  --hover: #27272a;                /* Hover background */
+}
+
+
+/* ==================================================
+   03. CUSTOM TAILWIND THEME
+================================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-hover: var(--hover);
+}
+
+
+/* ==================================================
+   04. CUSTOM FONT & BODY STYLES
+================================================== */
+
+body {
+  font-family: var(--font-jetbrains-mono), monospace;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+
+/* ==================================================
+   05. SMOOTH THEME TRANSITION
+================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  header,
+  nav,
+  main,
+  section,
+  footer,
+  div,
+  button,
+  a,
+  h1,
+  h2,
+  h3,
+  p,
+  span,
+  pre {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+}

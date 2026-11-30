@@ -5,6 +5,7 @@ import Navbar from "@/src/shared/Navbar";
 import Footer from "@/src/shared/Footer";
 import { cn } from "@/lib/utils";
 import Theme from "@/src/components/Theme";
+import SmoothScroll from "@/src/components/SmoothScroll";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -32,11 +33,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="flex flex-col">
-        <Theme>
-          <Navbar />
-          {children}
-          <Footer />
-        </Theme>
+
+         <Theme>
+    <SmoothScroll>
+      <Navbar />
+      {children}
+      <Footer />
+    </SmoothScroll>
+  </Theme>
+
+
+
       </body>
     </html>
   );

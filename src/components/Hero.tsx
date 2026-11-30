@@ -79,7 +79,7 @@ const Hero = () => {
             {/* View Projects */}
             <a
               href="#projects"
-              className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-primary px-2 py-3 text-xs font-medium text-primary-foreground transition-all duration-200 hover:opacity-90 active:scale-95 sm:gap-2 sm:px-5 sm:text-sm"
+              className="group inline-flex  items-center justify-center gap-1.5  bg-primary px-2 py-3 text-xs font-medium text-primary-foreground transition-all duration-200 hover:opacity-90 active:scale-95 sm:gap-2 sm:px-5 sm:text-sm"
             >
               View My Work
 
@@ -89,7 +89,7 @@ const Hero = () => {
             {/* Contact Button */}
             <a
               href="#contact"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 py-3 text-xs font-medium text-foreground transition-all duration-200 hover:bg-hover active:scale-95 sm:gap-2 sm:px-5 sm:text-sm"
+              className="inline-flex  items-center justify-center gap-1.5  border border-border bg-card px-2 py-3 text-xs font-medium text-foreground transition-all duration-200 hover:bg-hover active:scale-95 sm:gap-2 sm:px-5 sm:text-sm"
             >
               <FiMail className="shrink-0" />
 

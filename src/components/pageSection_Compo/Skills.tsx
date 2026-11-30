@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+
 import {
   FiCode,
   FiLayout,
@@ -10,85 +11,100 @@ import {
   FiLayers,
   FiGitBranch,
   FiCloud,
+  FiGlobe,
 } from "react-icons/fi";
+
+import {
+  SiHtml5,
+  SiJavascript,
+  SiTypescript,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiJsonwebtokens,
+  SiPostgresql,
+  SiMysql,
+  SiMongodb,
+  SiPrisma,
+  SiFirebase,
+  SiGit,
+  SiGithub,
+  SiPostman,
+  SiDigitalocean,
+} from "react-icons/si";
+
+import { FaAws } from "react-icons/fa";
 
 const skills = [
   {
-    id: 1,
     title: "Foundation",
     icon: FiCode,
     technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
+     {name: "CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "JavaScript", icon: SiJavascript, color: "#EAB308" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
     ],
   },
   {
-    id: 2,
     title: "Frontend",
     icon: FiLayout,
     technologies: [
-      "React.js",
-      "Next.js",
-      "Tailwind CSS",
+      { name: "React", icon: SiReact, color: "#0891B2" },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
     ],
   },
   {
-    id: 3,
     title: "Backend",
     icon: FiServer,
     technologies: [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
+      { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
+      { name: "Express.js", icon: SiExpress },
+      { name: "REST APIs", icon: FiGlobe },
     ],
   },
   {
-    id: 4,
     title: "Authentication",
     icon: FiShield,
     technologies: [
-      "Better Auth",
-      "JWT",
+      { name: "Better Auth", icon: FiShield },
+      { name: "JWT", icon: SiJsonwebtokens },
     ],
   },
   {
-    id: 5,
     title: "Database",
     icon: FiDatabase,
     technologies: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+      { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
     ],
   },
   {
-    id: 6,
     title: "ORM / BaaS",
     icon: FiLayers,
     technologies: [
-      "Prisma",
-      "Firebase",
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Firebase", icon: SiFirebase, color: "#F59E0B" },
     ],
   },
   {
-    id: 7,
     title: "Development Tools",
     icon: FiGitBranch,
     technologies: [
-      "Git",
-      "GitHub",
-      "Postman",
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "GitHub", icon: SiGithub },
+      { name: "Postman", icon: SiPostman, color: "#FF6C37" },
     ],
   },
   {
-    id: 8,
     title: "Cloud & Deployment",
     icon: FiCloud,
     technologies: [
-      "DigitalOcean",
-      "AWS",
+      { name: "DigitalOcean", icon: SiDigitalocean, color: "#0080FF" },
+      { name: "AWS", icon: FaAws, color: "#F59E0B" },
     ],
   },
 ];
@@ -108,71 +124,72 @@ const Skills = () => {
           <div className="flex items-center gap-3">
             <span className="h-0.5 w-6 bg-primary" />
 
-            <span className="text-xs uppercase tracking-widest text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
               My Tech Stack
             </span>
           </div>
 
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Technical Skills
             <span className="text-primary">.</span>
           </h2>
 
-          <p className="text-sm leading-6 text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Technologies and tools I work with.
           </p>
         </div>
 
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
 
           {skills.map((skill, index) => (
             <motion.article
-              key={skill.id}
+              key={skill.title}
               initial={
                 reduceMotion
                   ? false
-                  : { opacity: 0, y: 15 }
+                  : { opacity: 0, y: 12 }
               }
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true }}
               transition={{
                 duration: reduceMotion ? 0 : 0.5,
                 delay: reduceMotion ? 0 : (index % 3) * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group min-w-0 rounded-xl border border-border bg-card/50 p-4 transition-[translate,border-color,box-shadow] duration-300 ease-out hover:border-primary/40 hover:shadow-sm motion-safe:hover:-translate-y-0.5 sm:p-5"
+              className="group rounded-xl border border-border bg-card/50 p-5 transition-[border-color,box-shadow,translate] duration-300 hover:border-primary/40 hover:shadow-sm motion-safe:hover:-translate-y-1"
             >
 
-              {/* Category Heading */}
+              {/* Category */}
               <div className="mb-4 flex items-center gap-3">
-
-                {/* Category Icon */}
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-primary/5 text-primary transition-colors duration-300 group-hover:border-primary/30 group-hover:bg-primary/10">
-                  <skill.icon
-                    size={19}
-                    className="transition-transform duration-300 motion-safe:group-hover:scale-110"
-                  />
+                <div className="flex size-10 items-center justify-center rounded-lg border border-border bg-primary/5 text-primary">
+                  <skill.icon size={19} />
                 </div>
 
-                <h3 className="text-sm font-semibold text-foreground sm:text-base">
+                <h3 className="text-sm font-semibold">
                   {skill.title}
                 </h3>
               </div>
 
-              {/* Technology Tags */}
+              {/* Technologies */}
               <div className="flex flex-wrap gap-2">
-
-                {skill.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="cursor-default rounded-md border border-border bg-hover/50 px-2.5 py-1.5 text-[11px] leading-none text-muted-foreground transition-colors duration-200 hover:border-primary/30 hover:bg-primary/5 hover:text-primary sm:text-xs"
+                {skill.technologies.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="flex cursor-default items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1.5 transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5"
                   >
-                    {technology}
-                  </span>
-                ))}
+                    <tech.icon
+                      size={14}
+                      style={{ color: tech.color }}
+                    />
 
+                    <span className="text-xs text-muted-foreground">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
               </div>
+
             </motion.article>
           ))}
 

@@ -74,6 +74,8 @@ export default function Navbar() {
             aria-controls={isOpen ? "mobile-navigation" : undefined}
             className="flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-border transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 xl:hidden"
           >
+
+            
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={isOpen ? "close" : "menu"}
@@ -101,6 +103,9 @@ export default function Navbar() {
                 )}
               </motion.span>
             </AnimatePresence>
+
+
+
           </button>
 
         </div>
@@ -109,25 +114,26 @@ export default function Navbar() {
       {/* Animated Mobile Navigation */}
       <AnimatePresence initial={false}>
         {isOpen && (
+
           <motion.div
-            id="mobile-navigation"
-            initial={{
-              height: 0,
-              opacity: 0,
-            }}
-            animate={{
-              height: "auto",
-              opacity: 1,
-            }}
-            exit={{
-              height: 0,
-              opacity: 0,
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.35,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="overflow-hidden bg-background xl:hidden"
+      id="mobile-navigation"
+      initial={{
+        height: 0,
+        opacity: 0,
+      }}
+      animate={{
+        height: "auto",
+        opacity: 1,
+      }}
+      exit={{
+        height: 0,
+        opacity: 0,
+      }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.35,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="absolute inset-x-0 top-full overflow-hidden border-b border-border bg-background shadow-sm xl:hidden"
           >
             <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border px-4 py-4">
 

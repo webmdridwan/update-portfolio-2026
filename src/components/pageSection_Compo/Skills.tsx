@@ -157,7 +157,7 @@ const Skills = () => {
                 delay: reduceMotion ? 0 : (index % 3) * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group rounded-xl border border-border bg-card/50 p-5 transition-[border-color,box-shadow,translate] duration-300 hover:border-primary/40 hover:shadow-sm motion-safe:hover:-translate-y-1"
+              className="group border border-border bg-card/50 p-5 transition-[border-color,box-shadow,translate] duration-300 hover:border-primary/40 hover:shadow-sm motion-safe:hover:-translate-y-1"
             >
 
               {/* Category */}

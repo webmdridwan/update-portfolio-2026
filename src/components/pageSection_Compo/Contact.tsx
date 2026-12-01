@@ -68,7 +68,7 @@ const Contact = () => {
             duration: reduceMotion ? 0 : 0.6,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="grid overflow-hidden rounded-2xl border border-border lg:grid-cols-[0.85fr_1.15fr]"
+          className="grid overflow-hidden  border border-border lg:grid-cols-[0.85fr_1.15fr]"
         >
 
           {/* Left Side - Contact Information */}
@@ -288,6 +288,8 @@ const Contact = () => {
 
             </form>
           </div>
+
+
         </motion.div>
       </div>
     </section>

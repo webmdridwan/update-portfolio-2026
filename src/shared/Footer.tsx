@@ -64,7 +64,7 @@ export default function Footer() {
           </div>
 
           {/* Social Links */}
-          <div className="space-y-4">
+          <div className="space-y-2">
             <h3 className="text-sm font-semibold">Connect with me</h3>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -91,7 +91,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-4">
+          <div className="space-y-2">
             <h3 className="text-sm font-semibold">Quick Links</h3>
 
             <div className="flex flex-wrap gap-x-5 gap-y-3">

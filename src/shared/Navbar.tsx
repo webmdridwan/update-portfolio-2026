@@ -39,7 +39,8 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="shrink-0 text-base font-semibold tracking-tight"
+          onClick={() => handleNavigation("/")}
+          className="shrink-0 text-lg font-semibold tracking-tight"
         >
           Web-mdridwan
           <span className="text-primary">.</span>

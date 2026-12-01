@@ -15,8 +15,9 @@ const DeveloperTerminal = () => {
   ];
 
   return (
-    <div className="relative mx-auto w-full min-w-0 max-w-xl pt-5 sm:pt-6">
+    <div className="relative  mx-auto w-full min-w-0 max-w-xl pt-5 sm:pt-6">
       {/* Code Editor Window */}
+
       <div className="overflow-hidden rounded-xl border border-border/70 bg-card/50 shadow-lg backdrop-blur-md transition-shadow duration-300 sm:shadow-xl">
         {/* Editor Header */}
         <div className="flex items-center gap-1 border-b border-border/60 px-3 py-3 sm:gap-2 sm:px-4">
@@ -47,6 +48,8 @@ const DeveloperTerminal = () => {
         </div>
       </div>
 
+
+
       {/* Building Status Badge */}
       <div className="absolute right-2 top-1 z-10 flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/70 px-2.5 py-1.5 text-[10px] shadow-md backdrop-blur-xl sm:right-0 sm:top-2 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-2 sm:text-xs">
         <FiZap className="text-emerald-500" />
@@ -55,7 +58,7 @@ const DeveloperTerminal = () => {
 
       {/* Floating Glass Terminal */}
   
-<div className="relative z-10 -mt-5 -ml-3 w-48 rounded-lg border border-border/70 bg-card/60 shadow-xl backdrop-blur-xl sm:ml-0 sm:w-56 lg:-ml-5">
+<div className="relative z-10 -mt-5 -ml-3 w-72 rounded-lg border border-border/70 bg-card/60 shadow-xl backdrop-blur-xl sm:ml-0 sm:w-56 lg:-ml-5">
   {/* Terminal Header */}
   <div className="flex items-center gap-1.5 border-b border-border/50 px-3 py-1.5 text-[10px] text-muted-foreground">
     <FiTerminal />

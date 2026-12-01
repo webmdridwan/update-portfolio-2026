@@ -91,7 +91,7 @@ const Services = () => {
                 duration: reduceMotion ? 0 : 0.5,
                 delay: reduceMotion ? 0 : (index % 3) * 0.08,
               }}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card/50 p-5 transition-[border-color,background-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 motion-safe:hover:-translate-y-1"
+              className="group relative overflow-hidden  border border-border bg-card/50 p-5 transition-[border-color,background-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 motion-safe:hover:-translate-y-1"
             >
 
               <div className="mb-4 flex size-11 items-center justify-center rounded-lg border border-border bg-primary/5 text-primary">
@@ -115,7 +115,7 @@ const Services = () => {
         </div>
 
         {/* Contact CTA */}
-        <div className="mt-8 flex flex-col gap-4 rounded-xl border border-border bg-card/50 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4  border border-border bg-card/50 p-5 sm:flex-row sm:items-center sm:justify-between">
 
           <div className="space-y-1">
             <h3 className="text-base font-semibold">
@@ -129,7 +129,7 @@ const Services = () => {
 
           <a
             href="#contact"
-            className="group inline-flex items-center justify-center gap-3 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="group inline-flex items-center justify-center gap-3  bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
             Let&apos;s Talk
 

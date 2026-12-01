@@ -10,23 +10,23 @@ import {
   FiArrowUpRight,
 } from "react-icons/fi";
 
-const email = "hello@example.com";
+const email = "webmdridwan20@gmail.com";
 
 const socialLinks = [
   {
     name: "GitHub",
     icon: FiGithub,
-    href: "",
+    href: "https://github.com/webmdridwan",
   },
   {
     name: "LinkedIn",
     icon: FiLinkedin,
-    href: "",
+    href: "https://linkedin.com/in/webmdridwan",
   },
   {
     name: "Facebook",
     icon: FiFacebook,
-    href: "",
+    href: "https://facebook.com/webmdridwan",
   },
 ];
 

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import Theme from "@/src/components/Theme";
 import SmoothScroll from "@/src/components/SmoothScroll";
 import { Toaster } from "sonner";
+import ContactWidget from "@/src/components/ContactWidget";
 
 // Font Configuration
 const geist = Geist({
@@ -93,7 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Navbar />
 
             {children}
-
+            <ContactWidget />
             <Footer />
           </SmoothScroll>
         </Theme>

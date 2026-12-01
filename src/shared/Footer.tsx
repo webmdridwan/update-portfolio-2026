@@ -6,22 +6,23 @@ import {
   FiDownload,
   FiArrowUp,
 } from "react-icons/fi";
+import AccessGate from "../components/AccessGate";
 
 const socialLinks = [
   {
     name: "GitHub",
     icon: FiGithub,
-    href: "https://github.com/",
+    href: "https://github.com/webmdridwan",
   },
   {
     name: "LinkedIn",
     icon: FiLinkedin,
-    href: "https://linkedin.com/",
+    href: "https://linkedin.com/in/webmdridwan",
   },
   {
     name: "Email",
     icon: FiMail,
-    href: "mailto:your@email.com",
+    href: "mailto:webmdridwan20@gmail.com",
   },
 ];
 
@@ -106,8 +107,9 @@ export default function Footer() {
               ))}
             </div>
 
+
             {/* Download CV */}
-            <a
+            {/* <a
               href="/resume.pdf"
               download
               className="group inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background/70 px-4 py-2 text-xs font-medium backdrop-blur-sm transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
@@ -117,7 +119,25 @@ export default function Footer() {
                 className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5"
               />
               Download CV
-            </a>
+            </a> */}
+
+ <AccessGate
+    url="/resume.pdf"
+    title="Download CV"
+    download
+  >
+    <button
+      type="button"
+      className="flex px-5 cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-background py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
+    >
+      <FiDownload size={16} />
+      Download CV
+    </button>
+  </AccessGate>
+
+
+
+
           </div>
         </div>
 

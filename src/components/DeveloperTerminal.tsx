@@ -58,7 +58,7 @@ const DeveloperTerminal = () => {
 
       {/* Floating Glass Terminal */}
   
-<div className="relative z-10 -mt-5 -ml-3 w-72 rounded-lg border border-border/70 bg-card/60 shadow-xl backdrop-blur-xl sm:ml-0 sm:w-56 lg:-ml-5">
+<div className="relative z-10 -mt-5 -ml-3 w-48 rounded-lg border border-border/70 bg-card/60 shadow-xl backdrop-blur-xl sm:ml-0 sm:w-56 lg:-ml-5">
   {/* Terminal Header */}
   <div className="flex items-center gap-1.5 border-b border-border/50 px-3 py-1.5 text-[10px] text-muted-foreground">
     <FiTerminal />

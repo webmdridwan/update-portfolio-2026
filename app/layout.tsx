@@ -7,6 +7,7 @@ import Footer from "@/src/shared/Footer";
 import { cn } from "@/lib/utils";
 import Theme from "@/src/components/Theme";
 import SmoothScroll from "@/src/components/SmoothScroll";
+import { Toaster } from "sonner";
 
 // Font Configuration
 const geist = Geist({
@@ -96,6 +97,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </SmoothScroll>
         </Theme>
+
+        <Toaster
+          id="global"
+          position="bottom-right"
+          richColors
+          closeButton
+          duration={3500}
+        />
       </body>
     </html>
   );

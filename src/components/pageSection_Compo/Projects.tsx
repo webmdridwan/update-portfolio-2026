@@ -3,11 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+
 import {
   FiGithub,
   FiArrowUpRight,
   FiArrowRight,
 } from "react-icons/fi";
+
+import AccessGate from "../AccessGate";
 
 const projects = [
   {
@@ -154,31 +157,28 @@ const Projects = () => {
                 {/* Project Links */}
                 <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
 
-                  {/* GitHub Link */}
-                  {project.github ? (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground sm:text-sm"
+                  {/* Source Code */}
+                  <AccessGate
+                    url={project.github}
+                    title={`${project.title} - Source Code`}
+                  >
+                    <button
+                      type="button"
+                      className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground sm:text-sm"
                     >
                       <FiGithub size={16} />
                       Source Code
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 text-xs text-muted-foreground/60 sm:text-sm">
-                      <FiGithub size={16} />
-                      Source Code
-                    </span>
-                  )}
+                    </button>
+                  </AccessGate>
 
-                  {/* Live Demo Link */}
-                  {project.live ? (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/link inline-flex items-center gap-1.5 text-xs font-medium text-primary transition-opacity duration-300 hover:opacity-80 sm:text-sm"
+                  {/* Live Demo */}
+                  <AccessGate
+                    url={project.live}
+                    title={`${project.title} - Live Demo`}
+                  >
+                    <button
+                      type="button"
+                      className="group/link inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-primary transition-opacity duration-300 hover:opacity-80 sm:text-sm"
                     >
                       Live Demo
 
@@ -186,13 +186,8 @@ const Projects = () => {
                         size={16}
                         className="transition-transform duration-300 motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
                       />
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/60 sm:text-sm">
-                      Live Demo
-                      <FiArrowUpRight size={16} />
-                    </span>
-                  )}
+                    </button>
+                  </AccessGate>
 
                 </div>
               </div>
@@ -216,9 +211,9 @@ const Projects = () => {
           className="mt-8 flex justify-center sm:mt-10 lg:mt-12"
         >
           <Link
-        scroll={true}
+            scroll={true}
             href="/all-projects"
-            className="group inline-flex min-h-11 w-full items-center justify-center gap-3  border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-[background-color,color,border-color,translate,scale] duration-300 ease-out hover:border-primary hover:bg-primary hover:text-primary-foreground motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.97] sm:w-auto"
+            className="group inline-flex min-h-11 w-full items-center justify-center gap-3 border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-[background-color,color,border-color,translate,scale] duration-300 ease-out hover:border-primary hover:bg-primary hover:text-primary-foreground motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.97] sm:w-auto"
           >
             View All Projects
 

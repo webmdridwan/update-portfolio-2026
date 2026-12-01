@@ -26,7 +26,7 @@ export default function Page() {
   return (
     <main>
       {/* Hero Section */}
-      <section id="home" className="relative min-h-100 lg-p-0 pb-14  overflow-hidden">
+      <section id="home" className="relative min-h-100   overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">
           <LetterGlitch

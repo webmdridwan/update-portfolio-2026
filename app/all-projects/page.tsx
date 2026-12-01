@@ -3,24 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-} from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
-import {
-  FiArrowLeft,
-  FiArrowUpRight,
-  FiGithub,
-} from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight, FiGithub } from "react-icons/fi";
+import AccessGate from "@/src/components/AccessGate";
 
-const categories = [
-  "All",
-  "Frontend",
-  "Backend",
-  "Full-Stack",
-];
+const categories = ["All", "Frontend", "Backend", "Full-Stack"];
 
 const projects = [
   {
@@ -51,8 +39,7 @@ const projects = [
     id: 3,
     title: "Task Manager",
     category: "Full-Stack",
-    description:
-      "Project and task management system with role-based access.",
+    description: "Project and task management system with role-based access.",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85",
     technologies: ["React", "Node.js", "TypeScript"],
@@ -140,19 +127,15 @@ export default function AllProjects() {
   const filteredProjects =
     activeCategory === "All"
       ? projects
-      : projects.filter(
-          (project) => project.category === activeCategory
-        );
+      : projects.filter((project) => project.category === activeCategory);
 
   return (
     <main className="min-h-screen  min-w-0 bg-background">
-
       {/* ========================================
           PAGE HEADER
       ======================================== */}
 
       <section className="relative isolate overflow-hidden border-b border-border">
-
         {/* Grid Background */}
         <div
           aria-hidden="true"
@@ -160,17 +143,11 @@ export default function AllProjects() {
         />
 
         <div className="mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-12 md:px-10 lg:py-16">
-
           {/* Back to Home */}
-          
 
           {/* Page Heading */}
           <motion.div
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0, y: 15 }
-            }
+            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
             animate={{
               opacity: 1,
               y: 0,
@@ -195,11 +172,10 @@ export default function AllProjects() {
             </h1>
 
             <p className="max-w-xl text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7 lg:text-base">
-              Explore my work across frontend, backend and
-              full-stack development.
+              Explore my work across frontend, backend and full-stack
+              development.
             </p>
           </motion.div>
-
         </div>
       </section>
 
@@ -208,13 +184,10 @@ export default function AllProjects() {
       ======================================== */}
 
       <section className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-8 md:px-10 lg:py-12">
-
         {/* Category Filters */}
         <div className="mb-5 flex flex-col gap-3 border-b border-border pb-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
-
           {/* Filter Buttons */}
           <div className="grid w-full grid-cols-[0.65fr_1fr_1fr_1.2fr] gap-1.5 sm:flex sm:w-auto sm:gap-2">
-
             {categories.map((category) => (
               <button
                 key={category}
@@ -231,9 +204,7 @@ export default function AllProjects() {
                 {activeCategory === category && (
                   <motion.span
                     layoutId={
-                      reduceMotion
-                        ? undefined
-                        : "active-project-filter"
+                      reduceMotion ? undefined : "active-project-filter"
                     }
                     className="absolute inset-0 -z-10 rounded-md bg-primary"
                     transition={{
@@ -246,7 +217,6 @@ export default function AllProjects() {
                 {category}
               </button>
             ))}
-
           </div>
 
           {/* Project Count */}
@@ -260,7 +230,6 @@ export default function AllProjects() {
             </span>{" "}
             of {projects.length} projects
           </p>
-
         </div>
 
         {/* ========================================
@@ -272,16 +241,11 @@ export default function AllProjects() {
           className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
         >
           <AnimatePresence mode="popLayout">
-
             {filteredProjects.map((project, index) => (
               <motion.article
                 layout={!reduceMotion}
                 key={project.id}
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 15 }
-                }
+                initial={reduceMotion ? false : { opacity: 0, y: 15 }}
                 animate={{
                   opacity: 1,
                   y: 0,
@@ -292,17 +256,13 @@ export default function AllProjects() {
                 }}
                 transition={{
                   duration: reduceMotion ? 0 : 0.35,
-                  delay: reduceMotion
-                    ? 0
-                    : (index % 3) * 0.06,
+                  delay: reduceMotion ? 0 : (index % 3) * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card/50 transition-[border-color,box-shadow,translate] duration-300 hover:border-primary/40 hover:shadow-md motion-safe:hover:-translate-y-1"
               >
-
                 {/* Project Image */}
                 <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-hover">
-
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -310,15 +270,12 @@ export default function AllProjects() {
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     className="object-cover object-center transition-[scale] duration-700 ease-out motion-safe:group-hover:scale-105"
                   />
-
                 </div>
 
                 {/* Project Content */}
                 <div className="flex flex-1 flex-col gap-3 p-4 sm:gap-4 sm:p-5">
-
                   {/* Project Information */}
                   <div className="space-y-2">
-
                     <span className="text-[10px] uppercase tracking-wider text-primary">
                       {project.category}
                     </span>
@@ -330,12 +287,10 @@ export default function AllProjects() {
                     <p className="text-xs leading-6 text-muted-foreground sm:text-sm">
                       {project.description}
                     </p>
-
                   </div>
 
                   {/* Technology Stack */}
                   <div className="flex flex-wrap items-center gap-1.5">
-
                     {project.technologies.map((technology) => (
                       <span
                         key={technology}
@@ -344,70 +299,44 @@ export default function AllProjects() {
                         {technology}
                       </span>
                     ))}
-
                   </div>
 
                   {/* Project Links */}
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-3 border-t border-border pt-3 sm:pt-4">
-
-                    {/* GitHub */}
-                    {project.github ? (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground sm:gap-2 sm:text-xs"
+                    {/* Source Code */}
+                    <AccessGate
+                      url={project.github}
+                      title={`${project.title} - Source Code`}
+                    >
+                      <button
+                        type="button"
+                        className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground sm:gap-2 sm:text-xs"
                       >
-                        <FiGithub
-                          size={15}
-                          className="shrink-0"
-                        />
-
+                        <FiGithub size={15} className="shrink-0" />
                         Source Code
-                      </a>
-                    ) : (
-                      <span className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground/60 sm:gap-2 sm:text-xs">
-                        <FiGithub
-                          size={15}
-                          className="shrink-0"
-                        />
-
-                        Source Code
-                      </span>
-                    )}
+                      </button>
+                    </AccessGate>
 
                     {/* Live Demo */}
-                    {project.live ? (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/link inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-primary transition-opacity hover:opacity-80 sm:text-xs"
+                    <AccessGate
+                      url={project.live}
+                      title={`${project.title} - Live Demo`}
+                    >
+                      <button
+                        type="button"
+                        className="group/link inline-flex min-h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-primary transition-opacity hover:opacity-80 sm:text-xs"
                       >
                         Live Demo
-
                         <FiArrowUpRight
                           size={15}
                           className="shrink-0 transition-transform duration-300 motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5"
                         />
-                      </a>
-                    ) : (
-                      <span className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground/60 sm:text-xs">
-                        Live Demo
-
-                        <FiArrowUpRight
-                          size={15}
-                          className="shrink-0"
-                        />
-                      </span>
-                    )}
-
+                      </button>
+                    </AccessGate>
                   </div>
                 </div>
-
               </motion.article>
             ))}
-
           </AnimatePresence>
         </motion.div>
 
@@ -416,7 +345,6 @@ export default function AllProjects() {
         ======================================== */}
 
         <div className="mt-8 border-t border-border py-6 text-center sm:mt-12 sm:py-8">
-
           <p className="mb-3 text-xs leading-6 text-muted-foreground sm:mb-4 sm:text-sm">
             More projects are in development.
           </p>
@@ -426,15 +354,12 @@ export default function AllProjects() {
             className="group inline-flex items-center gap-2 text-xs font-medium text-primary transition-opacity duration-300 hover:opacity-80 sm:text-sm"
           >
             Let&apos;s work together
-
             <FiArrowUpRight
               size={16}
               className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
             />
           </Link>
-
         </div>
-
       </section>
     </main>
   );

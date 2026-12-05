@@ -5,12 +5,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
-import { FiArrowLeft, FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { FiArrowUpRight, FiGithub, FiClock } from "react-icons/fi";
 import AccessGate from "@/src/components/AccessGate";
 
-const categories = ["All", "Frontend", "Backend", "Full-Stack"];
+type Category = "All" | "Frontend" | "Backend" | "Full-Stack";
 
-const projects = [
+interface ProjectItem {
+  id: number;
+  title: string;
+  category: Exclude<Category, "All">;
+  description: string;
+  image: string;
+  technologies: string[];
+  github: string;
+  live: string;
+  status?: "Live" | "Links Soon";
+}
+
+const categories: Category[] = ["All", "Frontend", "Backend", "Full-Stack"];
+
+const projects: ProjectItem[] = [
   {
     id: 1,
     title: "ShopVibe",
@@ -19,9 +33,10 @@ const projects = [
       "Modern e-commerce platform with a storefront and admin dashboard.",
     image:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=85",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+    technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 2,
@@ -34,6 +49,7 @@ const projects = [
     technologies: ["Express.js", "Prisma", "PostgreSQL"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 3,
@@ -42,9 +58,10 @@ const projects = [
     description: "Project and task management system with role-based access.",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85",
-    technologies: ["React", "Node.js", "TypeScript"],
+    technologies: ["React", "Node.js", "TypeScript", "PostgreSQL"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 4,
@@ -57,6 +74,7 @@ const projects = [
     technologies: ["Next.js", "Tailwind CSS", "Motion"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 5,
@@ -69,6 +87,7 @@ const projects = [
     technologies: ["React", "Tailwind CSS", "TypeScript"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 6,
@@ -81,6 +100,7 @@ const projects = [
     technologies: ["Express.js", "PostgreSQL", "TypeScript"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 7,
@@ -93,6 +113,7 @@ const projects = [
     technologies: ["React", "TypeScript", "Tailwind CSS"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 8,
@@ -105,6 +126,7 @@ const projects = [
     technologies: ["Better Auth", "Prisma", "Node.js"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
   {
     id: 9,
@@ -117,11 +139,12 @@ const projects = [
     technologies: ["Next.js", "Prisma", "PostgreSQL"],
     github: "",
     live: "",
+    status: "Links Soon",
   },
 ];
 
 export default function AllProjects() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState<Category>("All");
   const reduceMotion = useReducedMotion();
 
   const filteredProjects =
@@ -130,11 +153,10 @@ export default function AllProjects() {
       : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <main className="min-h-screen  min-w-0 bg-background">
+    <main className="min-h-screen min-w-0 bg-background">
       {/* ========================================
           PAGE HEADER
       ======================================== */}
-
       <section className="relative isolate overflow-hidden border-b border-border">
         {/* Grid Background */}
         <div
@@ -143,8 +165,6 @@ export default function AllProjects() {
         />
 
         <div className="mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-12 md:px-10 lg:py-16">
-          {/* Back to Home */}
-
           {/* Page Heading */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 15 }}
@@ -173,7 +193,8 @@ export default function AllProjects() {
 
             <p className="max-w-xl text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7 lg:text-base">
               Explore my work across frontend, backend and full-stack
-              development.
+              development. Live links and repositories will be added
+              progressively.
             </p>
           </motion.div>
         </div>
@@ -182,7 +203,6 @@ export default function AllProjects() {
       {/* ========================================
           PROJECTS SECTION
       ======================================== */}
-
       <section className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-8 md:px-10 lg:py-12">
         {/* Category Filters */}
         <div className="mb-5 flex flex-col gap-3 border-b border-border pb-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
@@ -235,7 +255,6 @@ export default function AllProjects() {
         {/* ========================================
             PROJECTS GRID
         ======================================== */}
-
         <motion.div
           layout={!reduceMotion}
           className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
@@ -276,9 +295,20 @@ export default function AllProjects() {
                 <div className="flex flex-1 flex-col gap-3 p-4 sm:gap-4 sm:p-5">
                   {/* Project Information */}
                   <div className="space-y-2">
-                    <span className="text-[10px] uppercase tracking-wider text-primary">
-                      {project.category}
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] uppercase tracking-wider text-primary">
+                        {project.category}
+                      </span>
+
+                      {project.status === "Links Soon" &&
+                        !project.github &&
+                        !project.live && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background/70 px-2 py-0.5 text-[10px] text-muted-foreground">
+                            <FiClock size={10} />
+                            Links Soon
+                          </span>
+                        )}
+                    </div>
 
                     <h2 className="break-words text-base font-semibold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary sm:text-lg">
                       {project.title}
@@ -343,7 +373,6 @@ export default function AllProjects() {
         {/* ========================================
             BOTTOM MESSAGE
         ======================================== */}
-
         <div className="mt-8 border-t border-border py-6 text-center sm:mt-12 sm:py-8">
           <p className="mb-3 text-xs leading-6 text-muted-foreground sm:mb-4 sm:text-sm">
             More projects are in development.

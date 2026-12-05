@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   FiMail,
@@ -8,11 +9,19 @@ import {
   FiLinkedin,
   FiFacebook,
   FiArrowUpRight,
+  FiCheckCircle,
+  FiAlertCircle,
 } from "react-icons/fi";
 
 const email = "webmdridwan20@gmail.com";
 
-const socialLinks = [
+interface SocialLink {
+  name: string;
+  icon: typeof FiGithub;
+  href: string;
+}
+
+const socialLinks: SocialLink[] = [
   {
     name: "GitHub",
     icon: FiGithub,
@@ -31,10 +40,29 @@ const socialLinks = [
 ];
 
 const inputClass =
-  "w-full min-w-0  border border-border bg-background px-3.5 py-3 text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/10";
+  "w-full min-w-0 border border-border bg-background px-3.5 py-3 text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/10";
+
+type SubmitState = "idle" | "submitting" | "not_connected";
 
 const Contact = () => {
   const reduceMotion = useReducedMotion();
+  const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitState("submitting");
+
+    // TODO: Connect Server Action or API route (e.g. Resend / Nodemailer)
+    window.setTimeout(() => {
+      setSubmitState("not_connected");
+    }, 350);
+  };
 
   return (
     <section
@@ -42,7 +70,6 @@ const Contact = () => {
       className="scroll-mt-20 border-t border-border bg-background"
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 md:px-10 lg:py-20">
-
         {/* Section Heading */}
         <div className="mb-8 space-y-3 sm:mb-10">
           <div className="flex items-center gap-3">
@@ -68,12 +95,10 @@ const Contact = () => {
             duration: reduceMotion ? 0 : 0.6,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="grid overflow-hidden  border border-border lg:grid-cols-[0.85fr_1.15fr]"
+          className="grid overflow-hidden border border-border lg:grid-cols-[0.85fr_1.15fr]"
         >
-
           {/* Left Side - Contact Information */}
           <div className="relative isolate flex min-w-0 flex-col overflow-hidden border-b border-border bg-hover/40 p-5 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
-
             {/* Subtle Grid Background */}
             <div
               aria-hidden="true"
@@ -88,23 +113,23 @@ const Contact = () => {
                 <span className="relative size-2 rounded-full bg-emerald-500" />
               </span>
 
-              Available for opportunities
+              Available immediately for full-stack roles
             </div>
 
             {/* Introduction */}
             <div className="space-y-3">
               <h3 className="max-w-sm text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
-                Have something in mind?
+                Have a role or project in mind?
               </h3>
 
               <p className="text-sm leading-6 text-muted-foreground">
-                Let&apos;s discuss your next project.
+                Let&apos;s talk about full-stack opportunities or your next web
+                build.
               </p>
             </div>
 
             {/* Contact Details */}
             <div className="mt-7 space-y-5 border-t border-border pt-7">
-
               {/* Email */}
               <a
                 href={`mailto:${email}`}
@@ -115,9 +140,7 @@ const Contact = () => {
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-1">
-                  <p className="text-xs text-muted-foreground">
-                    Email me
-                  </p>
+                  <p className="text-xs text-muted-foreground">Email me</p>
 
                   <p className="break-all text-sm font-medium text-foreground transition-colors group-hover:text-primary">
                     {email}
@@ -137,9 +160,7 @@ const Contact = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-xs text-muted-foreground">
-                    Based in
-                  </p>
+                  <p className="text-xs text-muted-foreground">Based in</p>
 
                   <p className="text-sm font-medium text-foreground">
                     Saudi Arabia
@@ -151,7 +172,6 @@ const Contact = () => {
             {/* Social Links */}
             <div className="mt-auto pt-8">
               <div className="flex flex-wrap gap-2 border-t border-border pt-5">
-
                 {socialLinks.map((social) =>
                   social.href ? (
                     <a
@@ -174,26 +194,19 @@ const Contact = () => {
                     </span>
                   )
                 )}
-
               </div>
             </div>
           </div>
 
           {/* Right Side - Contact Form */}
           <div className="min-w-0 bg-card p-5 sm:p-8 lg:p-10">
-
             <h3 className="mb-6 text-lg font-semibold text-foreground">
               Send a message
             </h3>
 
-            <form
-              className="space-y-5"
-              onSubmit={(event) => event.preventDefault()}
-            >
-
+            <form className="space-y-5" onSubmit={handleSubmit}>
               {/* Name & Email */}
               <div className="grid gap-4 sm:grid-cols-2">
-
                 <div className="min-w-0 space-y-2">
                   <label
                     htmlFor="name"
@@ -209,6 +222,11 @@ const Contact = () => {
                     placeholder="Your name"
                     autoComplete="name"
                     required
+                    value={formData.name}
+                    onChange={(e) => {
+                      setFormData((prev) => ({ ...prev, name: e.target.value }));
+                      if (submitState !== "idle") setSubmitState("idle");
+                    }}
                     className={inputClass}
                   />
                 </div>
@@ -228,6 +246,14 @@ const Contact = () => {
                     placeholder="Your email"
                     autoComplete="email"
                     required
+                    value={formData.email}
+                    onChange={(e) => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        email: e.target.value,
+                      }));
+                      if (submitState !== "idle") setSubmitState("idle");
+                    }}
                     className={inputClass}
                   />
                 </div>
@@ -246,8 +272,16 @@ const Contact = () => {
                   id="subject"
                   name="subject"
                   type="text"
-                  placeholder="Project inquiry"
+                  placeholder="Full-Stack role or project inquiry"
                   required
+                  value={formData.subject}
+                  onChange={(e) => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      subject: e.target.value,
+                    }));
+                    if (submitState !== "idle") setSubmitState("idle");
+                  }}
                   className={inputClass}
                 />
               </div>
@@ -267,29 +301,61 @@ const Contact = () => {
                   rows={5}
                   placeholder="How can I help you?"
                   required
+                  value={formData.message}
+                  onChange={(e) => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      message: e.target.value,
+                    }));
+                    if (submitState !== "idle") setSubmitState("idle");
+                  }}
                   className={`${inputClass} resize-none`}
                 />
               </div>
 
+              {/* Status Feedback */}
+              {submitState === "not_connected" && (
+                <div
+                  role="status"
+                  className="flex items-start gap-2.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300"
+                >
+                  <FiAlertCircle className="mt-0.5 size-4 shrink-0" />
+                  <div>
+                    Form delivery service is not connected yet. Please email{" "}
+                    <a
+                      href={`mailto:${email}`}
+                      className="font-medium underline"
+                    >
+                      {email}
+                    </a>{" "}
+                    directly.
+                  </div>
+                </div>
+              )}
+
               {/* Submit Button */}
               <button
                 type="submit"
-              
-                title="Email service is not connected yet"
-                className="group flex min-h-12 w-full items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-medium text-white transition-all duration-300 enabled:hover:opacity-90 motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                disabled={submitState === "submitting"}
+                className="group flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-medium text-white transition-all duration-300 enabled:hover:opacity-90 motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
               >
-                Send Message
-
-                <FiArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                />
+                {submitState === "submitting" ? (
+                  <>
+                    <FiCheckCircle size={18} className="animate-pulse" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    Send Message
+                    <FiArrowUpRight
+                      size={18}
+                      className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    />
+                  </>
+                )}
               </button>
-
             </form>
           </div>
-
-
         </motion.div>
       </div>
     </section>

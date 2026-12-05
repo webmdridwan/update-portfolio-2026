@@ -4,19 +4,32 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useReducedMotion } from "motion/react";
 import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
 
-const experiences = [
+interface ExperienceItem {
+  id: number;
+  role: string;
+  company: string;
+  website: string;
+  duration: string;
+  location: string;
+  type: string;
+  current: boolean;
+  description: string;
+  technologies: string[];
+}
+
+const experiences: ExperienceItem[] = [
   {
     id: 1,
-    role: "Frontend Developer",
-    company: "Company Name",
+    role: "Full-Stack Developer",
+    company: "Your Previous / Latest Company",
     website: "",
-    duration: "2025 - Present",
+    duration: "2025 - 2026",
     location: "Remote",
     type: "Full-time",
-    current: true,
+    current: false,
     description:
-      "Building responsive interfaces, integrating APIs and improving application performance.",
-    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      "Built responsive Next.js and React interfaces integrated with REST APIs, authentication, and PostgreSQL/Prisma data workflows.",
+    technologies: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma"],
   },
   {
     id: 2,
@@ -28,7 +41,7 @@ const experiences = [
     type: "Full-time",
     current: false,
     description:
-      "Developed REST APIs, authentication systems and database solutions.",
+      "Developed REST APIs, authentication systems, and relational database solutions for web applications.",
     technologies: ["Node.js", "Express.js", "PostgreSQL", "Prisma"],
   },
   {
@@ -41,7 +54,7 @@ const experiences = [
     type: "Part-time",
     current: false,
     description: "Built reusable UI components and responsive websites.",
-    technologies: ["React", "JavaScript", "Tailwind CSS"],
+    technologies: ["React", "TypeScript", "Tailwind CSS"],
   },
   {
     id: 4,
@@ -52,7 +65,7 @@ const experiences = [
     location: "Dhaka, Bangladesh",
     type: "Internship",
     current: false,
-    description: "Worked on website layouts, debugging and development tasks.",
+    description: "Worked on website layouts, debugging, and core web development tasks.",
     technologies: ["HTML", "CSS", "JavaScript", "Git"],
   },
 ];

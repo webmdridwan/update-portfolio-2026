@@ -14,38 +14,38 @@ const About = () => {
       icon: FiMonitor,
       title: "Frontend Development",
       description:
-        "Responsive and user-friendly interfaces with React, Next.js and Tailwind CSS.",
+        "Responsive, accessible interfaces built with React, Next.js, TypeScript, and Tailwind CSS.",
     },
     {
       icon: FiServer,
-      title: "Backend Development",
+      title: "Backend & Data Systems",
       description:
-        "REST APIs, authentication, databases and learning deployment workflows.",
+        "REST APIs, role-based authentication, relational database modeling with PostgreSQL & Prisma, and production-ready workflows.",
     },
   ];
 
   const principles = [
-  {
-    icon: FiCode,
-    title: "Clean Code",
-    description: "Readable, reusable, and maintainable code.",
-  },
-  {
-    icon: FiLayers,
-    title: "Scalable Architecture",
-    description: "Scalable systems built for further growth.",
-  },
-  {
-    icon: FiShield,
-    title: "Security First",
-    description: "Secure authentication and safe development",
-  },
-  {
-    icon: FiZap,
-    title: "Performance",
-    description: "Fast, responsive and efficient interfaces.",
-  },
-];
+    {
+      icon: FiCode,
+      title: "Clean Code",
+      description: "Readable, reusable, and maintainable code.",
+    },
+    {
+      icon: FiLayers,
+      title: "Scalable Architecture",
+      description: "Modular systems designed to grow with product needs.",
+    },
+    {
+      icon: FiShield,
+      title: "Security First",
+      description: "Safe data handling, validation, and authentication practices.",
+    },
+    {
+      icon: FiZap,
+      title: "Performance",
+      description: "Fast load times, smooth interactions, and efficient queries.",
+    },
+  ];
 
   return (
     <section
@@ -53,7 +53,6 @@ const About = () => {
       className="scroll-mt-20 border-t border-border bg-background"
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16 md:px-10 lg:py-24">
-
         {/* Section Heading */}
         <div className="mb-6 space-y-3 sm:mb-7">
           <div className="flex items-center gap-3">
@@ -71,41 +70,35 @@ const About = () => {
 
         {/* Main Content */}
         <div className="grid items-stretch gap-7 lg:grid-cols-5 lg:gap-12">
-
           {/* Left Side - About Information */}
           <div className="flex min-w-0 flex-col gap-5 lg:col-span-3 lg:gap-6">
-
             {/* About Introduction */}
             <div className="space-y-3 sm:space-y-4">
-
               <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl lg:text-2xl">
-                Building digital solutions.
+                Building end-to-end web solutions.
               </h3>
 
               {/* About Description */}
               <div className="space-y-3 text-sm leading-relaxed text-muted-foreground sm:leading-7 lg:space-y-4 lg:text-base">
-
                 <p>
                   I&apos;m a{" "}
                   <span className="font-medium text-foreground">
                     Full-Stack JavaScript Developer
                   </span>{" "}
-                  building modern, scalable and user-friendly web
-                  applications.
+                  focused on building reliable, scalable, and user-centric web
+                  applications from UI to database.
                 </p>
 
                 <p>
-                  From responsive interfaces to backend systems,
-                  I focus on clean code, performance and solving
-                  real-world problems.
+                  Currently available immediately for full-stack roles, I enjoy
+                  turning real-world product requirements into clean frontend
+                  experiences, well-structured APIs, and maintainable codebases.
                 </p>
-
               </div>
             </div>
 
             {/* Technical Expertise */}
             <div className="space-y-4 border-t border-border pt-5 sm:space-y-5 sm:pt-6">
-
               <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground sm:text-sm">
                 What I Do
               </h4>
@@ -132,13 +125,11 @@ const About = () => {
                   </div>
                 </div>
               ))}
-
             </div>
           </div>
 
           {/* Right Side - Developer Profile Image */}
           <div className="group relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card lg:col-span-2 lg:aspect-auto lg:min-h-[420px] lg:max-w-none">
-
             <Image
               src="/profile.png"
               alt="Developer profile"
@@ -146,16 +137,13 @@ const About = () => {
               sizes="(max-width: 1023px) 100vw, 40vw"
               className="object-cover object-top transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
             />
-
           </div>
         </div>
 
         {/* Development Approach */}
         <div className="mt-10 space-y-5 border-t border-border pt-8 sm:mt-12 sm:space-y-6 sm:pt-10 lg:mt-16">
-
           {/* Approach Heading */}
           <div className="space-y-2">
-
             <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
               My Development Approach
             </h3>
@@ -163,18 +151,15 @@ const About = () => {
             <p className="text-xs leading-6 text-muted-foreground sm:text-sm">
               The principles I follow when building applications.
             </p>
-
           </div>
 
           {/* Approach Cards */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-
             {principles.map((item) => (
               <div
                 key={item.title}
                 className="group space-y-3 rounded-xl border border-border bg-card/50 p-4 backdrop-blur-md transition-[background-color,border-color,translate] duration-300 ease-out hover:border-primary/30 hover:bg-hover motion-safe:hover:-translate-y-1 sm:space-y-4 sm:p-5"
               >
-
                 {/* Principle Icon */}
                 <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <item.icon size={20} />
@@ -182,7 +167,6 @@ const About = () => {
 
                 {/* Principle Information */}
                 <div className="space-y-2">
-
                   <h4 className="text-sm font-semibold text-foreground">
                     {item.title}
                   </h4>
@@ -190,14 +174,11 @@ const About = () => {
                   <p className="text-xs leading-6 text-muted-foreground">
                     {item.description}
                   </p>
-
                 </div>
               </div>
             ))}
-
           </div>
         </div>
-
       </div>
     </section>
   );

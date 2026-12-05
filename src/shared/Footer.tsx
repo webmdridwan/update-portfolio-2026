@@ -4,11 +4,22 @@ import {
   FiLinkedin,
   FiMail,
   FiDownload,
-  FiArrowUp,
 } from "react-icons/fi";
+import type { IconType } from "react-icons";
 import AccessGate from "../components/AccessGate";
 
-const socialLinks = [
+interface SocialLink {
+  name: string;
+  icon: IconType;
+  href: string;
+}
+
+interface QuickLink {
+  name: string;
+  href: string;
+}
+
+const socialLinks: SocialLink[] = [
   {
     name: "GitHub",
     icon: FiGithub,
@@ -26,7 +37,7 @@ const socialLinks = [
   },
 ];
 
-const quickLinks = [
+const quickLinks: QuickLink[] = [
   { name: "About", href: "/#about" },
   { name: "Projects", href: "/#projects" },
   { name: "Contact", href: "/#contact" },
@@ -60,7 +71,8 @@ export default function Footer() {
             </p>
 
             <p className="max-w-xs text-sm leading-6 text-muted-foreground">
-              Building modern, reliable and user-friendly web applications.
+              Building modern, reliable, and user-friendly web applications from
+              UI to API and database.
             </p>
           </div>
 
@@ -69,30 +81,34 @@ export default function Footer() {
             <h3 className="text-sm font-semibold">Connect with me</h3>
 
             <div className="flex flex-wrap items-center gap-2">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target={social.name === "Email" ? undefined : "_blank"}
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="group flex size-10 items-center justify-center rounded-lg border border-border bg-background/70 text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary motion-safe:hover:-translate-y-1"
-                >
-                  <social.icon
-                    size={17}
-                    className="transition-transform duration-300 motion-safe:group-hover:scale-110"
-                  />
-                </a>
-              ))}
+              {socialLinks.map((social) => {
+                const IconComponent = social.icon;
+
+                return (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target={social.name === "Email" ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className="group flex size-10 items-center justify-center rounded-lg border border-border bg-background/70 text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary motion-safe:hover:-translate-y-1"
+                  >
+                    <IconComponent
+                      size={17}
+                      className="transition-transform duration-300 motion-safe:group-hover:scale-110"
+                    />
+                  </a>
+                );
+              })}
             </div>
 
             <p className="text-xs leading-6 text-muted-foreground">
-              Let&apos;s build something together.
+              Open to full-stack roles and practical web builds.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-2">
+          <div className="space-y-3">
             <h3 className="text-sm font-semibold">Quick Links</h3>
 
             <div className="flex flex-wrap gap-x-5 gap-y-3">
@@ -107,44 +123,27 @@ export default function Footer() {
               ))}
             </div>
 
-
-            {/* Download CV */}
-            {/* <a
-              href="/resume.pdf"
-              download
-              className="group inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background/70 px-4 py-2 text-xs font-medium backdrop-blur-sm transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
-            >
-              <FiDownload
-                size={15}
-                className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5"
-              />
-              Download CV
-            </a> */}
-
- <AccessGate
-    url="/resume.pdf"
-    title="Download CV"
-    download
-  >
-    <button
-      type="button"
-      className="flex px-5 cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-background py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
-    >
-      <FiDownload size={16} />
-      Download CV
-    </button>
-  </AccessGate>
-
-
-
-
+            <div className="pt-1">
+              <AccessGate
+                url="/resume.pdf"
+                title="Download CV"
+                download
+              >
+                <button
+                  type="button"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-background px-5 py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
+                >
+                  <FiDownload size={16} />
+                  Download CV
+                </button>
+              </AccessGate>
+            </div>
           </div>
         </div>
 
-        <div className=" mt-4 pb-5 flex items-center justify-center gap-4 border-t border-border pt-5 text-xs text-muted-foreground">
+        <div className="mt-4 flex items-center justify-center gap-4 border-t border-border pt-5 pb-5 text-xs text-muted-foreground">
           <p>© 2026 Web-mdridwan. All rights reserved.</p>
         </div>
-
       </div>
     </footer>
   );

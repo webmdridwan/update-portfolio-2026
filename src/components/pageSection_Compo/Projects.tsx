@@ -12,6 +12,7 @@ import {
 } from "react-icons/fi";
 
 import AccessGate from "../AccessGate";
+import Button from "@/src/shared/Button";
 
 interface ProjectItem {
   id: number;
@@ -34,7 +35,13 @@ const projects: ProjectItem[] = [
       "Modern e-commerce storefront and admin dashboard built with structured product workflows and responsive UI.",
     image:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&auto=format&fit=crop&q=85",
-    technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Tailwind CSS",
+    ],
     github: "",
     live: "",
     status: "Coming Soon",
@@ -105,8 +112,8 @@ const Projects = () => {
           </h2>
 
           <p className="text-sm leading-6 text-muted-foreground">
-            A selection of projects I&apos;ve built and worked on. Live links and
-            repositories are being connected progressively.
+            A selection of projects I&apos;ve built and worked on. Live links
+            and repositories are being connected progressively.
           </p>
         </div>
 
@@ -200,7 +207,6 @@ const Projects = () => {
                       className="group/link inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-primary transition-opacity duration-300 hover:opacity-80 sm:text-sm"
                     >
                       Live Demo
-
                       <FiArrowUpRight
                         size={16}
                         className="transition-transform duration-300 motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
@@ -224,24 +230,17 @@ const Projects = () => {
           }}
           className="mt-8 flex justify-center sm:mt-10 lg:mt-12"
         >
-
-          <Link
-            scroll={true}
+          <Button
+            
             href="/all-projects"
-            className="group inline-flex min-h-11 w-full items-center justify-center gap-3 border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-[background-color,color,border-color,translate,scale] duration-300 ease-out hover:border-primary hover:bg-primary hover:text-primary-foreground motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.97] sm:w-auto"
+            className=""
           >
             View All Projects
-
             <FiArrowRight
               size={17}
-              className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1"
+              className=""
             />
-          </Link>
-
-          
-
-
-
+          </Button>
 
         </motion.div>
       </div>

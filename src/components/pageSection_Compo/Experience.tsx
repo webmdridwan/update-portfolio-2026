@@ -21,7 +21,7 @@ const experiences: ExperienceItem[] = [
   {
     id: 1,
     role: "Full-Stack Developer",
-    company: "Your Previous / Latest Company",
+    company: "Latest Company",
     website: "",
     duration: "2025 - 2026",
     location: "Remote",

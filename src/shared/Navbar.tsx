@@ -70,10 +70,12 @@ export default function Navbar() {
 
             
 
-            <Button >
+            <div className="hidden lg:block">
+              <Button >
               <FiDownload size={15} />
               Download CV
             </Button>
+            </div>
 
 
 

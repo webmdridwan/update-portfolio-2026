@@ -1,5 +1,6 @@
 "use client";
 
+import Button from "@/src/shared/Button";
 import { motion, useReducedMotion } from "motion/react";
 import type { IconType } from "react-icons";
 
@@ -138,7 +139,7 @@ const Services = () => {
 
           </div>
 
-          <a
+          <Button
             href="#contact"
             className="group inline-flex items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
@@ -148,7 +149,8 @@ const Services = () => {
               size={17}
               className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
             />
-          </a>
+          </Button>
+
         </div>
       </div>
     </section>

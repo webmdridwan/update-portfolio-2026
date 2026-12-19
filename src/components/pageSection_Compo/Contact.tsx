@@ -337,7 +337,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={submitState === "submitting"}
-                className="group flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-medium text-white transition-all duration-300 enabled:hover:opacity-90 motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                className="group flex min-h-8 w-full cursor-pointer items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-medium text-white transition-all duration-300 enabled:hover:opacity-90 motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {submitState === "submitting" ? (
                   <>

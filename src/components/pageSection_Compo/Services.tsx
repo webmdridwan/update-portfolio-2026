@@ -104,7 +104,7 @@ const Services = () => {
                 }}
                 className="group relative overflow-hidden border border-border bg-card/50 p-5 transition-[border-color,background-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 motion-safe:hover:-translate-y-1"
               >
-                <div className="mb-4 flex size-11 items-center justify-center rounded-lg border border-border bg-primary/5 text-primary">
+                <div className="mb-4 flex size-11 items-center justify-center rounded-0 border border-border bg-primary/5 text-primary">
                   <IconComponent
                     size={21}
                     className="transition-transform duration-300 motion-safe:group-hover:scale-110"

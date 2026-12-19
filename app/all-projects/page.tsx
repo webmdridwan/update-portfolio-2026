@@ -214,7 +214,7 @@ export default function AllProjects() {
                 type="button"
                 aria-pressed={activeCategory === category}
                 onClick={() => setActiveCategory(category)}
-                className={`relative isolate flex min-h-10 min-w-0 cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-md border px-1 py-2 text-[10px] font-medium transition-colors duration-300 min-[380px]:text-xs sm:rounded-lg sm:px-4 sm:text-sm ${
+                className={`relative isolate flex min-h-10 min-w-0 cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-0 border px-1 py-2 text-[10px] font-medium transition-colors duration-300 min-[380px]:text-xs sm:rounded-0 sm:px-4 sm:text-sm ${
                   activeCategory === category
                     ? "border-primary text-primary-foreground"
                     : "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -226,7 +226,7 @@ export default function AllProjects() {
                     layoutId={
                       reduceMotion ? undefined : "active-project-filter"
                     }
-                    className="absolute inset-0 -z-10 rounded-md bg-primary"
+                    className="absolute inset-0 -z-10 rounded-0 bg-primary"
                     transition={{
                       duration: reduceMotion ? 0 : 0.25,
                       ease: [0.22, 1, 0.36, 1],
@@ -278,7 +278,7 @@ export default function AllProjects() {
                   delay: reduceMotion ? 0 : (index % 3) * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card/50 transition-[border-color,box-shadow,translate] duration-300 hover:border-primary/40 hover:shadow-md motion-safe:hover:-translate-y-1"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-0 border border-border bg-card/50 transition-[border-color,box-shadow,translate] duration-300 hover:border-primary/40 hover:shadow-md motion-safe:hover:-translate-y-1"
               >
                 {/* Project Image */}
                 <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-hover">
@@ -324,7 +324,7 @@ export default function AllProjects() {
                     {project.technologies.map((technology) => (
                       <span
                         key={technology}
-                        className="rounded-md border border-border bg-background/50 px-2 py-1 text-[10px] text-muted-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary sm:px-2.5"
+                        className="rounded-0 border border-border bg-background/50 px-2 py-1 text-[10px] text-muted-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary sm:px-2.5"
                       >
                         {technology}
                       </span>

@@ -1,6 +1,7 @@
 import LetterGlitch from "@/components/LetterGlitch";
 import DeveloperTerminal from "./DeveloperTerminal";
 import { FiArrowRight, FiMail, FiDownload } from "react-icons/fi";
+import Button from "../shared/Button";
 
 const Hero = () => {
   const technologies = [
@@ -64,24 +65,19 @@ const Hero = () => {
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2 sm:gap-3">
             {/* View Projects */}
-            <a
-              href="#projects"
-              className="group inline-flex min-h-11 items-center justify-center gap-1.5 bg-primary px-3 py-3 text-xs font-medium text-primary-foreground transition-all duration-200 hover:opacity-90 active:scale-95 sm:gap-2 sm:px-5 sm:text-sm"
-            >
+
+
+            <Button href="#projects">
               View My Work
-              <FiArrowRight className="shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
+              <FiArrowRight />
+            </Button>
 
             {/* Contact Button */}
-            <a
-              href="#contact"
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 border border-border bg-card px-3 py-3 text-xs font-medium text-foreground transition-all duration-200 hover:bg-hover active:scale-95 sm:gap-2 sm:px-5 sm:text-sm"
-            >
-              <FiMail className="shrink-0" />
+            <Button href="#contact" variant="outline">
+              <FiMail />
               Contact Me
-            </a>
+            </Button>
 
-           
 
           </div>
         </div>

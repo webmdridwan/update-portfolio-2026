@@ -169,7 +169,7 @@ const Skills = () => {
             >
               {/* Category */}
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-lg border border-border bg-primary/5 text-primary">
+                <div className="flex size-10 items-center justify-center rounded-0 border border-border bg-primary/5 text-primary">
                   <skill.icon size={19} />
                 </div>
 
@@ -184,7 +184,7 @@ const Skills = () => {
                   return (
                     <div
                       key={tech.name}
-                      className="flex cursor-default items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1.5 transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5"
+                      className="flex cursor-default items-center gap-2 rounded-0 border border-border bg-background px-2.5 py-1.5 transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5"
                     >
                       <IconComponent
                         size={14}

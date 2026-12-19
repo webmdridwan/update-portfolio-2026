@@ -203,7 +203,7 @@ const Experience = () => {
                     {experience.technologies.map((technology) => (
                       <span
                         key={technology}
-                        className="rounded-md border border-border bg-card/50 px-2.5 py-1 text-[10px] text-muted-foreground transition-colors duration-200 hover:border-primary/40 hover:text-primary sm:text-xs"
+                        className="rounded-0 border border-border bg-card/50 px-2.5 py-1 text-[10px] text-muted-foreground transition-colors duration-200 hover:border-primary/40 hover:text-primary sm:text-xs"
                       >
                         {technology}
                       </span>

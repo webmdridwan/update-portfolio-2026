@@ -33,13 +33,13 @@ type AccessGateProps = {
 
 // Reusable Styles
 const inputClass =
-  "h-10 w-full rounded-md border border-border bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/10";
+  "h-10 w-full rounded-0 border border-border bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/10";
 
 const labelClass =
   "block space-y-1.5 text-sm font-medium";
 
 const buttonClass =
-  "inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-all hover:opacity-90 active:scale-[0.98]";
+  "inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-0 bg-primary px-4 text-sm font-medium text-primary-foreground transition-all hover:opacity-90 active:scale-[0.98]";
 
 export default function AccessGate({
   children,
@@ -204,7 +204,7 @@ export default function AccessGate({
           max-w-[380px]
           max-h-[90dvh]
           overflow-y-auto
-          rounded-lg
+          rounded-0
           border border-border
           bg-background
           p-0
@@ -234,7 +234,7 @@ export default function AccessGate({
             type="button"
             onClick={closeModal}
             aria-label="Close dialog"
-            className="absolute right-4 top-4 flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-hover hover:text-foreground"
+            className="absolute right-4 top-4 flex size-7 cursor-pointer items-center justify-center rounded-0 text-muted-foreground transition-colors hover:bg-hover hover:text-foreground"
           >
             <FiX size={17} />
           </button>

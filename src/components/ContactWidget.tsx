@@ -133,7 +133,7 @@ export default function ContactWidget() {
                 duration: reduceMotion ? 0 : 0.2,
                 ease: "easeOut",
               }}
-              className="w-64 max-w-[calc(100vw-2rem)] origin-bottom-right overflow-hidden rounded-xl border border-border bg-background text-foreground shadow-lg"
+              className="w-64 max-w-[calc(100vw-2rem)] origin-bottom-right overflow-hidden rounded-0 border border-border bg-background text-foreground shadow-lg"
             >
               {/* Header */}
               <div className="border-b border-border px-4 py-4">
@@ -146,7 +146,7 @@ export default function ContactWidget() {
                     type="button"
                     onClick={closeWidget}
                     aria-label="Close contact menu"
-                    className="flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-hover hover:text-foreground"
+                    className="flex size-7 cursor-pointer items-center justify-center rounded-0 text-muted-foreground transition-colors hover:bg-hover hover:text-foreground"
                   >
                     <FiX size={16} />
                   </button>
@@ -190,7 +190,7 @@ export default function ContactWidget() {
                           duration: reduceMotion ? 0 : 0.2,
                           delay: reduceMotion ? 0 : index * 0.035,
                         }}
-                        className="group flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-hover hover:text-foreground"
+                        className="group flex items-center gap-3 rounded-0 px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-hover hover:text-foreground"
                       >
                         <Icon
                           size={17}

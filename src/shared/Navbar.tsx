@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { FiDownload, FiMenu, FiX } from "react-icons/fi";
 import ThemeToggle from "../components/ThemeToggle";
 import AccessGate from "../components/AccessGate";
+import Button from "./Button";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -52,7 +53,7 @@ export default function Navbar() {
               key={link.name}
               href={link.href}
               onClick={() => handleNavigation(link.href)}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
+              className=" px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
             >
               {link.name}
             </Link>
@@ -66,13 +67,17 @@ export default function Navbar() {
 
           {/* Download CV */}
           <AccessGate url="/resume.pdf" title="Download CV" download>
-            <button
-              type="button"
-              className="hidden h-9 cursor-pointer items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium shadow-xs transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 sm:flex"
-            >
+
+            
+
+            <Button >
               <FiDownload size={15} />
               Download CV
-            </button>
+            </Button>
+
+
+
+
           </AccessGate>
 
           {/* Animated Mobile Menu Button */}
@@ -82,7 +87,7 @@ export default function Navbar() {
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             aria-controls={isOpen ? "mobile-navigation" : undefined}
-            className="flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-border transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 xl:hidden"
+            className="flex size-9 cursor-pointer items-center justify-center overflow-hidden  border border-border transition-all duration-200 hover:bg-hover motion-safe:active:scale-95 xl:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -157,7 +162,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => handleNavigation(link.href)}
-                      className="block rounded-md px-4 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
+                      className="block  px-4 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-hover hover:text-foreground"
                     >
                       {link.name}
                     </Link>
@@ -177,7 +182,7 @@ export default function Navbar() {
                   <AccessGate url="/resume.pdf" title="Download CV" download>
                     <button
                       type="button"
-                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-background py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
+                      className="flex w-full cursor-pointer items-center justify-center gap-2  border border-border bg-background py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
                     >
                       <FiDownload size={16} />
                       Download CV

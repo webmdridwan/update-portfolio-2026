@@ -11,7 +11,7 @@ export default function ThemeToggle() {
         type="button"
         aria-label="Toggle theme"
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        className="flex size-9 items-center justify-center rounded-lg border border-border text-foreground transition-colors duration-200 hover:bg-hover"
+        className="flex size-9 items-center justify-center  border border-border text-foreground transition-colors duration-200 hover:bg-hover"
       >
         <FiMoon className="size-4 dark:hidden" />
         <FiSun className="hidden size-4 dark:block" />

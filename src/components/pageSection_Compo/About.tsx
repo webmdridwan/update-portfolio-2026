@@ -109,7 +109,7 @@ const About = () => {
                   className="flex items-start gap-3 sm:gap-4"
                 >
                   {/* Expertise Icon */}
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-primary/5 text-primary sm:size-11">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-0 border border-border bg-primary/5 text-primary sm:size-11">
                     <item.icon size={20} />
                   </div>
 
@@ -155,13 +155,14 @@ const About = () => {
 
           {/* Approach Cards */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+
             {principles.map((item) => (
               <div
                 key={item.title}
-                className="group space-y-3 rounded-xl border border-border bg-card/50 p-4 backdrop-blur-md transition-[background-color,border-color,translate] duration-300 ease-out hover:border-primary/30 hover:bg-hover motion-safe:hover:-translate-y-1 sm:space-y-4 sm:p-5"
+                className="group space-y-3 rounded-0 border border-border bg-card/50 p-4 backdrop-blur-md transition-[background-color,border-color,translate] duration-300 ease-out hover:border-primary/30 hover:bg-hover hover:transition-all motion-safe:hover:-translate-y-1 sm:space-y-4 sm:p-5"
               >
                 {/* Principle Icon */}
-                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <div className="flex size-10 items-center justify-center rounded-0 bg-primary/10 text-primary">
                   <item.icon size={20} />
                 </div>
 
@@ -177,7 +178,11 @@ const About = () => {
                 </div>
               </div>
             ))}
+
+            
           </div>
+
+
         </div>
       </div>
     </section>

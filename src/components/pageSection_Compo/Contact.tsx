@@ -135,7 +135,7 @@ const Contact = () => {
                 href={`mailto:${email}`}
                 className="group flex items-center gap-3"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-primary transition-colors duration-300 group-hover:border-primary/40">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-0 border border-border bg-card text-primary transition-colors duration-300 group-hover:border-primary/40">
                   <FiMail size={18} />
                 </div>
 
@@ -155,7 +155,7 @@ const Contact = () => {
 
               {/* Location */}
               <div className="flex items-center gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-primary">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-0 border border-border bg-card text-primary">
                   <FiMapPin size={18} />
                 </div>
 
@@ -180,7 +180,7 @@ const Contact = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.name}
-                      className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-all duration-300 hover:border-primary/40 hover:text-primary motion-safe:hover:-translate-y-1"
+                      className="flex size-10 items-center justify-center rounded-0 border border-border bg-card text-muted-foreground transition-all duration-300 hover:border-primary/40 hover:text-primary motion-safe:hover:-translate-y-1"
                     >
                       <social.icon size={17} />
                     </a>
@@ -188,7 +188,7 @@ const Contact = () => {
                     <span
                       key={social.name}
                       title={`${social.name} link unavailable`}
-                      className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground/50"
+                      className="flex size-10 items-center justify-center rounded-0 border border-border bg-card text-muted-foreground/50"
                     >
                       <social.icon size={17} />
                     </span>
@@ -317,7 +317,7 @@ const Contact = () => {
               {submitState === "not_connected" && (
                 <div
                   role="status"
-                  className="flex items-start gap-2.5 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300"
+                  className="flex items-start gap-2.5 rounded-0 border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300"
                 >
                   <FiAlertCircle className="mt-0.5 size-4 shrink-0" />
                   <div>

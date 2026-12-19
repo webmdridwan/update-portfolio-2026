@@ -91,7 +91,7 @@ export default function Footer() {
                     target={social.name === "Email" ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="group flex size-10 items-center justify-center rounded-lg border border-border bg-background/70 text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary motion-safe:hover:-translate-y-1"
+                    className="group flex size-10 items-center justify-center rounded-0 border border-border bg-background/70 text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,translate] duration-300 hover:border-primary/40 hover:bg-primary/5 hover:text-primary motion-safe:hover:-translate-y-1"
                   >
                     <IconComponent
                       size={17}
@@ -131,7 +131,7 @@ export default function Footer() {
               >
                 <button
                   type="button"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-background px-5 py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-0 border border-border bg-background px-5 py-3 text-sm font-medium shadow-xs transition-colors duration-200 hover:bg-hover"
                 >
                   <FiDownload size={16} />
                   Download CV
